@@ -71,18 +71,41 @@ body { margin: 0; }
   padding: 16px clamp(12px, 3vw, 40px) 24px;
 }
 
-.brain-room::before {
-  content: "";
+.brain-art {
   position: absolute;
   inset: 0;
   z-index: -1;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 48px);
   pointer-events: none;
-  background:
-    url(assets/brain-ascii-wings.png) left -14vw top -8vw / clamp(350px, 64vw, 1250px) auto no-repeat,
-    url(assets/brain-ascii-heart.png) right -15vw top 22% / clamp(290px, 45vw, 880px) auto no-repeat,
-    url(assets/brain-ascii-wings.png) left -18vw top 53% / clamp(350px, 51vw, 1000px) auto no-repeat,
-    url(assets/brain-ascii-heart.png) right -8vw top 74% / clamp(280px, 39vw, 760px) auto no-repeat,
-    url(assets/brain-ascii-wings.png) right -18vw bottom -16vw / clamp(350px, 55vw, 1100px) auto no-repeat;
+}
+
+.brain-art > div {
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 0 black) drop-shadow(0 0 0 black);
+  mask-image: linear-gradient(transparent, black 8% 92%, transparent);
+}
+
+.brain-art-wings {
+  background-image: url(assets/brain-ascii-wings.png);
+  background-position: left max(-140px, -13vw) center;
+  background-size: clamp(380px, 62vw, 1250px) auto;
+}
+
+.brain-art-heart {
+  background-image: url(assets/brain-ascii-heart.png);
+  background-position: right max(-112px, -12vw) center;
+  background-size: clamp(340px, 48vw, 960px) auto;
+}
+
+.brain-art > :first-child {
+  mask-image: linear-gradient(black 92%, transparent);
+}
+
+.brain-art > :last-child {
+  background-position: right max(-145px, -13vw) center;
+  mask-image: linear-gradient(transparent, black 8%);
 }
 
 .brain-header {
@@ -154,7 +177,4 @@ body { margin: 0; }
 
 @media (max-width: 650px) {
   .eyes-exit { width: min(100%, 440px); }
-  .brain-room::before {
-    background-position: left -115px top -50px, right -135px top 23%, left -170px top 53%, right -110px top 77%, right -145px bottom -110px;
-  }
 }

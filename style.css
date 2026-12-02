@@ -68,7 +68,7 @@ body { margin: 0; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 16px clamp(12px, 3vw, 40px) 24px;
+  padding: 16px 5% 24px;
 }
 
 .brain-art {
@@ -78,12 +78,12 @@ body { margin: 0; }
   display: grid;
   grid-template-rows: repeat(5, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 48px);
+  opacity: .16;
   pointer-events: none;
 }
 
 .brain-art > div {
   background-repeat: no-repeat;
-  filter: drop-shadow(0 0 0 black) drop-shadow(0 0 0 black);
   mask-image: linear-gradient(transparent, black 8% 92%, transparent);
 }
 
@@ -124,9 +124,8 @@ body { margin: 0; }
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(12px, 2vw, 24px);
-  max-width: 1180px;
-  margin: clamp(14px, 2vw, 26px) auto 0;
+  gap: clamp(20px, 2.6vw, 36px);
+  margin-top: clamp(14px, 2vw, 26px);
   color: #000;
   font-family: "Times New Roman", Times, serif;
   text-align: left;
@@ -171,8 +170,8 @@ body { margin: 0; }
 }
 
 @media (max-width: 800px) {
-  .brain-quotes > :nth-child(odd) { margin-right: 5%; }
-  .brain-quotes > :nth-child(even) { margin-left: 5%; }
+  .brain-quotes > :nth-child(odd) { margin-right: 2%; }
+  .brain-quotes > :nth-child(even) { margin-left: 2%; }
 }
 
 @media (max-width: 650px) {
